@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatgpt-power-menu",
+  "version": "0.1.0",
+  "description": "Safely inspect, quit, or restart the ChatGPT desktop app on this Mac.",
+  "license": "MIT",
+  "keywords": ["chatgpt", "desktop", "quit", "restart", "macos"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/chatgpt-power-menu/SKILL.md",
+      "interface": {
+        "displayName": "ChatGPT Power Menu",
+        "shortDescription": "Quit or restart ChatGPT Desktop on this Mac.",
+        "longDescription": "A local macOS plugin for checking ChatGPT Desktop and explicitly quitting or restarting the app. It never shuts down the Mac and never force-kills ChatGPT.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Check whether ChatGPT Desktop is running on this Mac.",
+          "Restart ChatGPT Desktop after I explicitly ask.",
+          "Quit ChatGPT Desktop after I explicitly ask."
+        ]
+      }
+    }
+  }
+}
