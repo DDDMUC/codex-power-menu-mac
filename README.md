@@ -1,4 +1,4 @@
-# ChatGPT Power Menu for macOS
+# Codex Power Menu for macOS
 
 A small macOS menu bar app and local Codex plugin for checking, quitting, or restarting the ChatGPT desktop app.
 
