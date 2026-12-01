@@ -5,8 +5,9 @@ repo_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 app_path="$HOME/Applications/ChatGPT Power Menu.app"
 contents="$app_path/Contents"
 binary="$contents/MacOS/ChatGPTPowerMenu"
+resources="$contents/Resources"
 
-mkdir -p "$contents/MacOS"
+mkdir -p "$contents/MacOS" "$resources"
 swiftc -parse-as-library -O -target "$(uname -m)-apple-macosx13.0" \
   -framework AppKit \
   -framework SwiftUI \
@@ -45,6 +46,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
+
+rsync -a --delete "$repo_root/Resources/" "$resources/"
 
 /usr/bin/codesign --force --deep --sign - "$app_path"
 printf '%s\n' "Built: $app_path"

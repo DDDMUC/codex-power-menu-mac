@@ -1,0 +1,16 @@
+"app.accessibility_label" = "ChatGPT 电源菜单";
+"status.checking" = "正在检查 ChatGPT…";
+"status.not_running" = "ChatGPT 未运行";
+"status.running" = "ChatGPT 正在运行";
+"status.restarting" = "正在重启 ChatGPT…";
+"status.quitting" = "正在退出 ChatGPT…";
+"status.quit" = "ChatGPT 已退出";
+"status.restarted" = "ChatGPT 已重启";
+"status.action_failed" = "操作失败：%@";
+"error.app_not_installed" = "未找到 ChatGPT 桌面版。";
+"error.quit_rejected" = "ChatGPT 未接受正常退出请求。";
+"error.quit_timed_out" = "ChatGPT 仍在运行；没有强制结束进程。";
+"error.launch_timed_out" = "ChatGPT 启动后未能正常运行。";
+"action.restart" = "重启 ChatGPT";
+"action.quit" = "退出 ChatGPT";
+"action.quit_power_menu" = "退出电源菜单";

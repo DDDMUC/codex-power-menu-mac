@@ -1,0 +1,16 @@
+"app.accessibility_label" = "ChatGPT Power Menu";
+"status.checking" = "Checking ChatGPT…";
+"status.not_running" = "ChatGPT is not running";
+"status.running" = "ChatGPT is running";
+"status.restarting" = "Restarting ChatGPT…";
+"status.quitting" = "Quitting ChatGPT…";
+"status.quit" = "ChatGPT has quit";
+"status.restarted" = "ChatGPT has restarted";
+"status.action_failed" = "Action failed: %@";
+"error.app_not_installed" = "ChatGPT Desktop was not found.";
+"error.quit_rejected" = "ChatGPT did not accept the graceful quit request.";
+"error.quit_timed_out" = "ChatGPT is still running. It was not force-terminated.";
+"error.launch_timed_out" = "ChatGPT did not appear after launch.";
+"action.restart" = "Restart ChatGPT";
+"action.quit" = "Quit ChatGPT";
+"action.quit_power_menu" = "Quit Power Menu";

@@ -1,4 +1,4 @@
-# ChatGPT Power Menu
+# ChatGPT Power Menu for macOS
 
 A small macOS menu bar app and local Codex plugin for checking, quitting, or restarting the ChatGPT desktop app.
 
@@ -16,6 +16,8 @@ open "$HOME/Applications/ChatGPT Power Menu.app"
 The power icon in the macOS menu bar opens **Restart ChatGPT** and **Quit ChatGPT** actions. The utility stays open after quitting ChatGPT so the app can be reopened from the same menu. It does not start automatically at login.
 
 The menu bar app uses macOS `NSRunningApplication.terminate()` to request a normal app exit and LaunchServices to reopen ChatGPT. It never sends a force-kill signal.
+
+The menu follows macOS's preferred app language. English, Simplified Chinese, and Traditional Chinese are included; other languages fall back to English. This standalone utility does not read ChatGPT's separate in-app language setting.
 
 ## Codex plugin tools
 

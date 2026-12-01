@@ -3,20 +3,24 @@ import SwiftUI
 
 private let chatGPTBundleID = "com.openai.codex"
 
+private func localizedString(_ key: String) -> String {
+    NSLocalizedString(key, comment: "")
+}
+
 @MainActor
 private final class PowerMenuModel: ObservableObject {
-    @Published private(set) var status = "Checking ChatGPT…"
+    @Published private(set) var status = localizedString("status.checking")
     @Published private(set) var busy = false
 
     func refresh() {
         let apps = NSRunningApplication.runningApplications(withBundleIdentifier: chatGPTBundleID)
-        status = apps.isEmpty ? "ChatGPT is not running" : "ChatGPT is running"
+        status = localizedString(apps.isEmpty ? "status.not_running" : "status.running")
     }
 
     func run(_ action: PowerAction) {
         guard !busy else { return }
         busy = true
-        status = action == .restart ? "Restarting ChatGPT…" : "Quitting ChatGPT…"
+        status = localizedString(action == .restart ? "status.restarting" : "status.quitting")
 
         Task { @MainActor in
             do {
@@ -25,14 +29,17 @@ private final class PowerMenuModel: ObservableObject {
                 switch action {
                 case .quit:
                     try await requestGracefulQuit()
-                    status = "ChatGPT has quit"
+                    status = localizedString("status.quit")
                 case .restart:
                     try await requestGracefulQuit()
                     try await launchChatGPT()
-                    status = "ChatGPT has restarted"
+                    status = localizedString("status.restarted")
                 }
             } catch {
-                status = "Action failed: \(error.localizedDescription)"
+                status = String.localizedStringWithFormat(
+                    NSLocalizedString("status.action_failed", comment: "Shown when a menu action fails"),
+                    error.localizedDescription
+                )
             }
             busy = false
         }
@@ -98,13 +105,13 @@ private enum PowerMenuError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .appNotInstalled:
-            return "ChatGPT Desktop was not found."
+            return localizedString("error.app_not_installed")
         case .quitRejected:
-            return "ChatGPT did not accept the graceful quit request."
+            return localizedString("error.quit_rejected")
         case .quitTimedOut:
-            return "ChatGPT is still running. It was not force-terminated."
+            return localizedString("error.quit_timed_out")
         case .launchTimedOut:
-            return "ChatGPT did not appear after launch."
+            return localizedString("error.launch_timed_out")
         }
     }
 }
@@ -122,17 +129,18 @@ private struct ChatGPTPowerMenuApp: App {
 
             Divider()
 
-            Button("Restart ChatGPT") { model.run(.restart) }
+            Button(localizedString("action.restart")) { model.run(.restart) }
                 .disabled(model.busy)
 
-            Button("Quit ChatGPT") { model.run(.quit) }
+            Button(localizedString("action.quit")) { model.run(.quit) }
                 .disabled(model.busy)
 
             Divider()
 
-            Button("Quit Power Menu") { NSApplication.shared.terminate(nil) }
+            Button(localizedString("action.quit_power_menu")) { NSApplication.shared.terminate(nil) }
         } label: {
             Image(systemName: "power")
+                .accessibilityLabel(localizedString("app.accessibility_label"))
         }
         .menuBarExtraStyle(.menu)
     }
