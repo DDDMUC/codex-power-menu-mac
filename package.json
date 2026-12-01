@@ -1,0 +1,35 @@
+{
+  "name": "codex-power-menu-mac",
+  "version": "0.0.1",
+  "description": "macOS menu bar utility and local Codex plugin for checking, quitting, or restarting ChatGPT Desktop.",
+  "license": "MIT",
+  "os": ["darwin"],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "codex-power-menu-mac": "bin/codex-power-menu-mac.mjs"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "plugin.json",
+    "mcp.json",
+    "build-app.sh",
+    "install-local.sh",
+    "app/",
+    "Resources/",
+    "server/",
+    "skills/",
+    "bin/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DDDMUC/codex-power-menu-mac.git"
+  },
+  "homepage": "https://github.com/DDDMUC/codex-power-menu-mac#readme",
+  "bugs": {
+    "url": "https://github.com/DDDMUC/codex-power-menu-mac/issues"
+  },
+  "keywords": ["codex", "macos", "power-menu", "mcp", "plugin"]
+}

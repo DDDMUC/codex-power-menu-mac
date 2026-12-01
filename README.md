@@ -27,12 +27,30 @@ The menu follows macOS's preferred app language. English, Simplified Chinese, an
 
 Quit and restart are marked destructive. The MCP server waits five seconds before starting an action so its result can return first. The helper never force-kills the app. If macOS refuses the graceful quit, ChatGPT stays open and the helper records the error in `~/Library/Logs/ChatGPTPowerMenu/helper.log`.
 
-## Install for this Mac
+## Install from npm
+
+Requires macOS 13 or newer and Node.js 20 or newer. Install the package and run its setup command:
+
+```sh
+npm install --global codex-power-menu-mac
+codex-power-menu-mac install
+```
+
+This builds the menu bar app in `~/Applications` and adds the Codex plugin to the Personal local plugins marketplace. Launch the menu bar app with:
+
+```sh
+open "$HOME/Applications/ChatGPT Power Menu.app"
+```
+
+Then restart ChatGPT Desktop once. Open **Plugins**, choose **Personal local plugins**, install **ChatGPT Power Menu**, and start a new Codex chat.
+
+## Install from source
 
 Run:
 
 ```sh
 ./install-local.sh
+./build-app.sh
 ```
 
 Then restart ChatGPT Desktop once. Open **Plugins**, choose **Personal local plugins**, install **ChatGPT Power Menu**, and start a new Codex chat. Ask it to check status, quit ChatGPT, or restart ChatGPT. The MCP tools are marked destructive, so Codex may ask for approval. The first local plugin use may also trigger a macOS Automation prompt; allow it if you want graceful quit/restart to work.
