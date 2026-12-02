@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatgpt-power-menu",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Safely inspect, quit, or restart the ChatGPT desktop app on this Mac.",
   "license": "MIT",
   "keywords": ["chatgpt", "desktop", "quit", "restart", "macos"],

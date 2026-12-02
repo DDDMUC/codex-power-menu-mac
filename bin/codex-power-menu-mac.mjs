@@ -24,6 +24,7 @@ switch (action) {
   case 'install':
     runScript('install-local.sh')
     runScript('build-app.sh')
+    runScript('install-agent.sh')
     break
   case 'plugin':
     runScript('install-local.sh')
@@ -31,10 +32,16 @@ switch (action) {
   case 'app':
     runScript('build-app.sh')
     break
+  case 'monitor-on':
+    runScript('install-agent.sh')
+    break
+  case 'monitor-off':
+    runScript('uninstall-agent.sh')
+    break
   case 'help':
   case '--help':
   case '-h':
-    console.log(`Codex Power Menu for macOS\n\nUsage:\n  codex-power-menu-mac install   Install the local Codex plugin and build the menu bar app\n  codex-power-menu-mac plugin    Install or update only the local Codex plugin\n  codex-power-menu-mac app       Build or update only the menu bar app\n`)
+    console.log(`Codex Power Menu for macOS\n\nUsage:\n  codex-power-menu-mac install      Install the plugin, build the app, and enable auto-open with Codex\n  codex-power-menu-mac plugin       Install or update only the local Codex plugin\n  codex-power-menu-mac app          Build or update only the menu bar app\n  codex-power-menu-mac monitor-on   Enable auto-open when Codex launches\n  codex-power-menu-mac monitor-off  Disable auto-open when Codex launches\n`)
     break
   default:
     console.error(`Unknown command: ${action}`)

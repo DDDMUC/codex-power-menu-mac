@@ -6,13 +6,19 @@ app_path="$HOME/Applications/ChatGPT Power Menu.app"
 contents="$app_path/Contents"
 binary="$contents/MacOS/ChatGPTPowerMenu"
 resources="$contents/Resources"
+helpers="$contents/Helpers"
 
-mkdir -p "$contents/MacOS" "$resources"
+mkdir -p "$contents/MacOS" "$resources" "$helpers"
 swiftc -parse-as-library -O -target "$(uname -m)-apple-macosx13.0" \
   -framework AppKit \
   -framework SwiftUI \
   -o "$binary" \
   "$repo_root/app/ChatGPTPowerMenu.swift"
+
+swiftc -parse-as-library -O -target "$(uname -m)-apple-macosx13.0" \
+  -framework AppKit \
+  -o "$helpers/CodexPowerMenuMonitor" \
+  "$repo_root/app/CodexPowerMenuMonitor.swift"
 
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -32,7 +38,7 @@ cat > "$contents/Info.plist" <<'PLIST'
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.0.1</string>
+  <string>0.0.2</string>
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>LSMinimumSystemVersion</key>

@@ -224,7 +224,7 @@ async function handle(message) {
     response(id, {
       protocolVersion: '2025-06-18',
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: 'chatgpt-power-menu', version: '0.0.1' },
+      serverInfo: { name: 'chatgpt-power-menu', version: '0.0.2' },
       instructions
     })
     return

@@ -1,6 +1,6 @@
 {
   "name": "codex-power-menu-mac",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "macOS menu bar utility and local Codex plugin for checking, quitting, or restarting ChatGPT Desktop.",
   "license": "MIT",
   "os": ["darwin"],
@@ -17,6 +17,8 @@
     "mcp.json",
     "build-app.sh",
     "install-local.sh",
+    "install-agent.sh",
+    "uninstall-agent.sh",
     "app/",
     "Resources/",
     "server/",

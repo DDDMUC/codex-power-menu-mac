@@ -13,7 +13,9 @@ Build the menu bar app:
 open "$HOME/Applications/ChatGPT Power Menu.app"
 ```
 
-The power icon in the macOS menu bar opens **Restart ChatGPT** and **Quit ChatGPT** actions. The utility stays open after quitting ChatGPT so the app can be reopened from the same menu. It does not start automatically at login.
+The power icon in the macOS menu bar opens **Restart ChatGPT** and **Quit ChatGPT** actions. The utility stays open after quitting ChatGPT so the app can be reopened from the same menu.
+
+The installer registers a small user LaunchAgent. It watches for Codex (`com.openai.codex`) to launch and then opens the menu bar app without taking focus. If Codex is already running when the monitor starts, it opens the menu bar app then. To disable or re-enable this behavior, run `codex-power-menu-mac monitor-off` or `codex-power-menu-mac monitor-on`.
 
 The menu bar app uses macOS `NSRunningApplication.terminate()` to request a normal app exit and LaunchServices to reopen ChatGPT. It never sends a force-kill signal.
 
@@ -32,11 +34,11 @@ Quit and restart are marked destructive. The MCP server waits five seconds befor
 Requires macOS 13 or newer and Node.js 20 or newer. Install the package and run its setup command:
 
 ```sh
-npm install --global codex-power-menu-mac
+npm install --global codex-power-menu-mac@0.0.2
 codex-power-menu-mac install
 ```
 
-This builds the menu bar app in `~/Applications` and adds the Codex plugin to the Personal local plugins marketplace. Launch the menu bar app with:
+This builds the menu bar app in `~/Applications`, adds the Codex plugin to the Personal local plugins marketplace, and enables auto-open when Codex starts. Launch the menu bar app with:
 
 ```sh
 open "$HOME/Applications/ChatGPT Power Menu.app"
@@ -51,6 +53,7 @@ Run:
 ```sh
 ./install-local.sh
 ./build-app.sh
+./install-agent.sh
 ```
 
 Then restart ChatGPT Desktop once. Open **Plugins**, choose **Personal local plugins**, install **ChatGPT Power Menu**, and start a new Codex chat. Ask it to check status, quit ChatGPT, or restart ChatGPT. The MCP tools are marked destructive, so Codex may ask for approval. The first local plugin use may also trigger a macOS Automation prompt; allow it if you want graceful quit/restart to work.
@@ -67,4 +70,4 @@ To update the local marketplace copy after editing the source, run `./install-lo
 
 ## Local development
 
-The MCP server uses Node.js 20+ and no npm dependencies. `server/launch.sh` finds Node from `PATH`, `~/.local/bin`, Volta, Homebrew, `/usr/local/bin`, or NVM. To remove the plugin, uninstall it from the Plugins directory and remove its entry and folder under `~/.agents/plugins/`.
+The MCP server uses Node.js 20+ and no npm dependencies. `server/launch.sh` finds Node from `PATH`, `~/.local/bin`, Volta, Homebrew, `/usr/local/bin`, or NVM. To disable automatic launch, run `./uninstall-agent.sh` (or `codex-power-menu-mac monitor-off`). To remove the plugin, uninstall it from the Plugins directory and remove its entry and folder under `~/.agents/plugins/`.
